@@ -1,9 +1,9 @@
 # App Store listing — Nova Tilt
 
-**Status: the listing is live in App Store Connect and everything below is
-already applied.** App ID `6801517941`. Build 1 (v1.0) is uploaded, processed
-and attached. The only field still empty is the App Review contact phone
-number — see the end of this file.
+**Status: SUBMITTED — version 1.0 is `WAITING_FOR_REVIEW`.**
+App ID `6801517941`, submission `b08fd697-1a96-45c0-a0d0-99b03511f107`,
+submitted 14 August 2026. Apple quote up to 48 hours; the result arrives by
+email.
 
 Everything except the app record itself was done through the App Store Connect
 API with the key in `~/.appstoreconnect/private_keys/` (`tools/asc.py`,
@@ -140,31 +140,18 @@ down automatically for smaller devices. The app is **iPhone only**
 - [x] Price: free in all 175 territories
 - [x] Four 6.9-inch screenshots uploaded
 - [x] Copyright, release type (after approval)
+- [x] App Review contact and notes, no demo account required
+- [x] Submitted for review
 
-## Still needed
+## Still worth checking
 
-**App Review contact phone number.** Apple requires `contactPhone` in
-international format (`+91…`). It is the one field that blocks
-"Add for Review", and it is not something to invent — Apple may ring it.
+**EU trader status.** App Store Connect shows a Digital Services Act banner
+about providing trader status for EU distribution. It was not enforced at
+submission, but it may gate the EU release. It is a declaration about who is
+publishing, with address and contact details, so it has to be answered
+personally under **Business**.
 
-Once known:
-
-```sh
-python3 - <<'EOF'
-import sys; sys.path.insert(0,'tools')
-from asc import call
-VER = open('/tmp/nt_version_id').read().strip()
-call("POST", "/v1/appStoreReviewDetails", {"data":{
-  "type":"appStoreReviewDetails",
-  "attributes":{"contactFirstName":"Nipun","contactLastName":"Batra",
-                "contactEmail":"nipun.batra@iitgn.ac.in",
-                "contactPhone":"+91XXXXXXXXXX",
-                "notes":"<review notes above>"},
-  "relationships":{"appStoreVersion":{"data":{"type":"appStoreVersions","id":VER}}}}})
-EOF
-```
-
-**EU trader status** may also be required before an EU release — App Store
-Connect shows a banner about the Digital Services Act. That is a declaration
-about who is publishing, with address and contact details, so it has to be
-answered personally in the Business section.
+**Not yet played on a physical device.** The build was verified in the
+simulator only. Haptics and shake-to-nudge are unexercised on real hardware,
+and flipper feel is tuned by numbers. The build is on App Store Connect, so
+TestFlight can put it on a phone immediately.
