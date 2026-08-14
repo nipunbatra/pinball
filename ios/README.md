@@ -18,13 +18,12 @@ brew install xcodegen
 cd ios && xcodegen generate && open SpaceCadet.xcodeproj
 ```
 
-Set a development team under **Signing & Capabilities** to run on a device.
 Minimum deployment target is iOS 17.0. Portrait only.
 
-The bundle ID is shared with `detectsegment`, the same trick `iphone-respiration`
-uses to stay under the free-tier 3-app-ID limit. Change
-`PRODUCT_BUNDLE_IDENTIFIER` in `project.yml` if you want it installed alongside
-those apps rather than replacing them.
+Bundle ID is `com.nipunbatra.spacecadet` with `DEVELOPMENT_TEAM: LFMTDT3LDX`, so
+it installs alongside the other apps rather than replacing any of them. It signs
+against the team's wildcard provisioning profile — no explicit App ID needs
+registering.
 
 ## Controls
 
