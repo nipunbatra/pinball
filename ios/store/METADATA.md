@@ -1,7 +1,14 @@
 # App Store listing — Nova Tilt
 
-Draft copy for App Store Connect. Nothing here has been submitted; every field
-below still has to be pasted in by hand (or via API) once the app record exists.
+**Status: the listing is live in App Store Connect and everything below is
+already applied.** App ID `6801517941`. Build 1 (v1.0) is uploaded, processed
+and attached. The only field still empty is the App Review contact phone
+number — see the end of this file.
+
+Everything except the app record itself was done through the App Store Connect
+API with the key in `~/.appstoreconnect/private_keys/` (`tools/asc.py`,
+`tools/upload_screenshots.py`); the record itself had to be created in the web
+UI because Apple's API rejects `CREATE` on the `apps` resource.
 
 ---
 
@@ -13,8 +20,8 @@ below still has to be pasted in by hand (or via API) once the app record exists.
 | Subtitle (30 char max) | `Deep space pinball` |
 | Bundle ID | `com.nipunbatra.novatilt` |
 | SKU | `novatilt-001` |
-| Primary category | Games → Arcade |
-| Secondary category | Games → Family |
+| Primary category | Games → Action (Apple has no Arcade subcategory) |
+| Secondary category | Games → Casual |
 | Price | Free |
 | Version | 1.0 |
 
@@ -118,11 +125,46 @@ down automatically for smaller devices. The app is **iPhone only**
 > All artwork, physics, sound and music are original work generated at runtime;
 > the app bundles no third-party assets.
 
-## What still needs a human
+## Done
 
-1. Create the app record in App Store Connect (name + bundle ID + SKU).
-2. Accept any pending Paid/Free Apps agreements.
-3. Archive, upload the build, attach metadata and screenshots, submit.
+- [x] App record created (ID 6801517941)
+- [x] Bundle ID `com.nipunbatra.novatilt` registered
+- [x] App Store distribution profile created via API and installed
+- [x] Release archive built, signed, exported and validated
+- [x] Build 1 uploaded and attached to version 1.0
+- [x] Description, keywords, promo text, subtitle, support/marketing URLs
+- [x] Privacy policy URL, App Privacy published as "Data Not Collected"
+- [x] Age rating declaration (expected 4+)
+- [x] Content rights: no third-party content
+- [x] Category: Games → Action / Casual
+- [x] Price: free in all 175 territories
+- [x] Four 6.9-inch screenshots uploaded
+- [x] Copyright, release type (after approval)
 
-Steps 1 and 2 require signing in to App Store Connect. Step 3 can be automated
-with the API keys already in `~/.appstoreconnect/private_keys/`.
+## Still needed
+
+**App Review contact phone number.** Apple requires `contactPhone` in
+international format (`+91…`). It is the one field that blocks
+"Add for Review", and it is not something to invent — Apple may ring it.
+
+Once known:
+
+```sh
+python3 - <<'EOF'
+import sys; sys.path.insert(0,'tools')
+from asc import call
+VER = open('/tmp/nt_version_id').read().strip()
+call("POST", "/v1/appStoreReviewDetails", {"data":{
+  "type":"appStoreReviewDetails",
+  "attributes":{"contactFirstName":"Nipun","contactLastName":"Batra",
+                "contactEmail":"nipun.batra@iitgn.ac.in",
+                "contactPhone":"+91XXXXXXXXXX",
+                "notes":"<review notes above>"},
+  "relationships":{"appStoreVersion":{"data":{"type":"appStoreVersions","id":VER}}}}})
+EOF
+```
+
+**EU trader status** may also be required before an EU release — App Store
+Connect shows a banner about the Digital Services Act. That is a declaration
+about who is publishing, with address and contact details, so it has to be
+answered personally in the Business section.
