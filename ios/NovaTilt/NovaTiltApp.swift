@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct SpaceCadetApp: App {
+struct NovaTiltApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()

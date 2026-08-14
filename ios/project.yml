@@ -1,4 +1,4 @@
-name: SpaceCadet
+name: NovaTilt
 options:
   bundleIdPrefix: com.nipunbatra
   deploymentTarget:
@@ -8,18 +8,18 @@ options:
   developmentLanguage: en
 
 targets:
-  SpaceCadet:
+  NovaTilt:
     type: application
     platform: iOS
     sources:
-      - path: SpaceCadet
+      - path: NovaTilt
         excludes:
           - "**/.DS_Store"
     info:
-      path: SpaceCadet/Info.plist
+      path: NovaTilt/Info.plist
       properties:
-        CFBundleDisplayName: Space Cadet
-        CFBundleShortVersionString: "0.1"
+        CFBundleDisplayName: Nova Tilt
+        CFBundleShortVersionString: "1.0"
         CFBundleVersion: "1"
         ITSAppUsesNonExemptEncryption: false
         LSRequiresIPhoneOS: true
@@ -35,14 +35,14 @@ targets:
         UIRequiredDeviceCapabilities:
           - arm64
     entitlements:
-      path: SpaceCadet/SpaceCadet.entitlements
+      path: NovaTilt/NovaTilt.entitlements
       properties:
         com.apple.security.app-sandbox: false
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.nipunbatra.spacecadet
+        PRODUCT_BUNDLE_IDENTIFIER: com.nipunbatra.novatilt
         SWIFT_VERSION: "5.9"
-        TARGETED_DEVICE_FAMILY: "1,2"
+        TARGETED_DEVICE_FAMILY: "1"          # iPhone only; iPad layout is untested
         DEVELOPMENT_TEAM: LFMTDT3LDX
         CODE_SIGN_STYLE: Automatic
         ENABLE_USER_SCRIPT_SANDBOXING: NO

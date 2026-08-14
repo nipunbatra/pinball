@@ -32,7 +32,7 @@ final class ScoreStore {
     private let url: URL = {
         let dir = FileManager.default.urls(for: .applicationSupportDirectory,
                                            in: .userDomainMask)[0]
-            .appendingPathComponent("SpaceCadet", isDirectory: true)
+            .appendingPathComponent("NovaTilt", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir.appendingPathComponent("save.json")
     }()

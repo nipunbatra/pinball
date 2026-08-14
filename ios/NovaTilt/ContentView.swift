@@ -98,11 +98,11 @@ struct GameTitle: View {
     var compact = false
     var body: some View {
         VStack(spacing: compact ? 1 : 4) {
-            Text("3 D   P I N B A L L")
+            Text("P  I  N  B  A  L  L")
                 .font(.system(size: compact ? 9 : 11, weight: .semibold, design: .rounded))
                 .tracking(4)
                 .foregroundStyle(Color(red: 0.50, green: 0.65, blue: 0.87))
-            Text("SPACE CADET")
+            Text("NOVA TILT")
                 .font(.system(size: compact ? 26 : 42, weight: .black, design: .rounded))
                 .tracking(1.5)
                 .foregroundStyle(

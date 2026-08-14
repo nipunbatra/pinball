@@ -63,6 +63,10 @@ constants rebuilt in Swift, with seven **tours of duty**, saved high scores,
 haptics, and shake-to-nudge. Physics, music and artwork are all generated at
 runtime there too. See [`ios/README.md`](./ios/README.md) to build it.
 
+It ships under its own name, **Nova Tilt**, with its own artwork. This page is a
+personal tribute and says so; an App Store listing can't lean on someone else's
+trademark, so the app carries none of it.
+
 ## Licence
 
 MIT. Not affiliated with Microsoft or Maxis; made out of affection for the original.
