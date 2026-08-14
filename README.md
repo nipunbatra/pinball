@@ -56,6 +56,13 @@ navigation reticle, target plates — is rendered once to an offscreen canvas an
 the detail costs nothing per frame. Lamp inserts glow beneath the hardware, everything casts a
 shadow, and chrome takes a specular offset up-left as if lit from above the cabinet.
 
+## iOS app
+
+There is a native SwiftUI port in [`ios/`](./ios) — the same table and physics
+constants rebuilt in Swift, with seven **tours of duty**, saved high scores,
+haptics, and shake-to-nudge. Physics, music and artwork are all generated at
+runtime there too. See [`ios/README.md`](./ios/README.md) to build it.
+
 ## Licence
 
 MIT. Not affiliated with Microsoft or Maxis; made out of affection for the original.
