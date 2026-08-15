@@ -1,9 +1,22 @@
 # App Store listing — Nova Tilt
 
-**Status: SUBMITTED — version 1.0 is `WAITING_FOR_REVIEW`.**
-App ID `6801517941`, submission `b08fd697-1a96-45c0-a0d0-99b03511f107`,
-submitted 14 August 2026. Apple quote up to 48 hours; the result arrives by
-email.
+**Status: REJECTED — Guideline 2.1, Information Needed.**
+App ID `6801517941`, submission `b08fd697-1a96-45c0-a0d0-99b03511f107`.
+
+Not a content or IP problem: Apple asked for the standard new-app dossier.
+Items 3-7 of their request are answered in full in the App Review notes (set
+via API). Two items still need a physical device:
+
+1. **A screen recording captured on a physical device.** Apple will not accept
+   a simulator capture — the wording is explicit. Build 1 is in TestFlight
+   internal testing for this purpose.
+2. **The list of device models and OS versions tested on.** Until the TestFlight
+   build has been played on a real iPhone, the honest answer is "iOS Simulator
+   only", which is itself likely part of why this was asked. This line must be
+   filled in truthfully once real-device testing has happened.
+
+Lesson worth keeping: ship a TestFlight build to a real device *before* the
+first App Store submission. Apple's own rejection notes say as much.
 
 Everything except the app record itself was done through the App Store Connect
 API with the key in `~/.appstoreconnect/private_keys/` (`tools/asc.py`,
