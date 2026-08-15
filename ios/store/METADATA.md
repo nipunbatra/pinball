@@ -1,27 +1,26 @@
 # App Store listing — Nova Tilt
 
-**Status: REJECTED — Guideline 2.1, Information Needed.**
+**Status: replied to App Review, awaiting response.**
 App ID `6801517941`, submission `b08fd697-1a96-45c0-a0d0-99b03511f107`.
 
-Not a content or IP problem: Apple asked for the standard new-app dossier.
-Items 3-7 of their request are answered in full in the App Review notes (set
-via API). Two items still need a physical device:
+Rejected under Guideline 2.1 (Information Needed) — not content, not IP, just
+the standard new-app dossier Apple sends most first submissions.
 
-1. **A screen recording captured on a physical device.** Apple will not accept
-   a simulator capture — the wording is explicit. Build 1 is in TestFlight
-   internal testing for this purpose.
-2. **The list of device models and OS versions tested on.** Until the TestFlight
-   build has been played on a real iPhone, the honest answer is "iOS Simulator
-   only", which is itself likely part of why this was asked. This line must be
-   filled in truthfully once real-device testing has happened.
+All seven requested items have been answered in the Resolution Center and
+mirrored into the App Review notes, and a 75-second demo recorded on a physical
+iPhone 16 (iOS 26.5.2) is attached to the version
+(`NovaTilt-demo-iPhone16-iOS26.mp4`, 88 MB, asset state COMPLETE).
 
-Lesson worth keeping: ship a TestFlight build to a real device *before* the
-first App Store submission. Apple's own rejection notes say as much.
+Apple's own guidance is that an information request needs a reply, not a
+resubmission — and App Store Connect leaves "Resubmit to App Review" disabled,
+which is consistent. The version will read REJECTED until Apple acts on the
+reply.
 
-Everything except the app record itself was done through the App Store Connect
-API with the key in `~/.appstoreconnect/private_keys/` (`tools/asc.py`,
-`tools/upload_screenshots.py`); the record itself had to be created in the web
-UI because Apple's API rejects `CREATE` on the `apps` resource.
+**Build 1 is in TestFlight internal testing** and has been played on the
+physical iPhone 16, which is what made the honest device answer possible. That
+step should have come *before* the first submission; Apple's rejection notes
+say as much ("Use TestFlight to distribute builds for beta testing on real
+devices").
 
 ---
 
