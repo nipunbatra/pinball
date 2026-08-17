@@ -163,7 +163,8 @@ submission, but it may gate the EU release. It is a declaration about who is
 publishing, with address and contact details, so it has to be answered
 personally under **Business**.
 
-**Not yet played on a physical device.** The build was verified in the
-simulator only. Haptics and shake-to-nudge are unexercised on real hardware,
-and flipper feel is tuned by numbers. The build is on App Store Connect, so
-TestFlight can put it on a phone immediately.
+**Physical-device testing is now done.** Build 1 has been played on an
+iPhone 16 (iOS 26.5.2) via TestFlight — a tour was cleared and the high score
+passed 193,000, so flipper strength, drain difficulty and level progression all
+hold up on real hardware. Haptics and shake-to-nudge remain unmeasured beyond
+"they did not misbehave during that session".
